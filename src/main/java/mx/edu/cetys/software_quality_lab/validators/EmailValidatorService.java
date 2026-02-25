@@ -1,7 +1,6 @@
 package mx.edu.cetys.software_quality_lab.validators;
 import java.util.Set;
 import java.util.HashSet;
-import java.lang.reflect.Array;
 
 public class EmailValidatorService {
     private final Set<Character> user_special_charcodes = new HashSet<>(Set.of('.','-', '_', '+'));
@@ -60,7 +59,7 @@ public class EmailValidatorService {
     // Check Domain Length
     private boolean ruleFive(String email){
         String[] splitedEmail = splitEmail(email);
-        String domain = splitedEmail.length > 1 ? splitedEmail[1] : "";;
+        String domain = splitedEmail.length > 1 ? splitedEmail[1] : "";
 
         //Check if there is something after the #
         if(domain.isEmpty()){
