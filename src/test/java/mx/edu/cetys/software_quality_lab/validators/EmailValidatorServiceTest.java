@@ -44,12 +44,25 @@ public class EmailValidatorServiceTest {
 
     // Rule 1 and 2 - Invalid characters everything else is valid
     @Test
-    void shouldReturnFalse_WhenEmailHasInvalidCharacter(){
+    void shouldReturnFalse_WhenEmailUserHasInvalidCharacter(){
         // Arrange
         EmailValidatorService emailValidator = new EmailValidatorService();
 
         //Act
         var isValid = emailValidator.isValid("p!4rr#gm4l.cm");
+
+        //Assert
+        assertFalse(isValid);
+    }
+
+    // Rule 1 and 2 - Invalid characters everything else is valid
+    @Test
+    void shouldReturnFalse_WhenEmailDomainHasInvalidCharacter(){
+        // Arrange
+        EmailValidatorService emailValidator = new EmailValidatorService();
+
+        //Act
+        var isValid = emailValidator.isValid("p4rr#gm4l.c!m");
 
         //Assert
         assertFalse(isValid);
@@ -88,7 +101,31 @@ public class EmailValidatorServiceTest {
         EmailValidatorService emailValidator = new EmailValidatorService();
 
         //Act
-        var isValid = emailValidator.isValid("p4rr#gm4l.toolong");
+        var isValid = emailValidator.isValid("p4rr#gm4l.to00olong");
+
+        //Assert
+        assertFalse(isValid);
+    }
+
+    @Test
+    void shouldReturnFalse_WhenEmailDoesNotHaveADomain(){
+        // Arrange
+        EmailValidatorService emailValidator = new EmailValidatorService();
+
+        //Act
+        var isValid = emailValidator.isValid("p4rr#");
+
+        //Assert
+        assertFalse(isValid);
+    }
+
+    @Test
+    void shouldReturnFalse_WhenEmailDoesNotHaveADomainWithADot(){
+        // Arrange
+        EmailValidatorService emailValidator = new EmailValidatorService();
+
+        //Act
+        var isValid = emailValidator.isValid("p4rr#perro");
 
         //Assert
         assertFalse(isValid);
