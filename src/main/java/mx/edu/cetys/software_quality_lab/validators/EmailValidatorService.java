@@ -90,7 +90,7 @@ public class EmailValidatorService {
     public boolean isValid(String email){
         return
                 email != null &&
-                        email.isEmpty() &&
+                        !email.isEmpty() &&
                         ruleOneAndTwo(email) &&
                         ruleThree(email) &&
                         ruleFour(email) &&
